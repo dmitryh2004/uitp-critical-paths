@@ -1,0 +1,106 @@
+digraph G {
+node [shape=plaintext];
+A [label=<
+    <table border="1" color="orange" cellspacing="0" cellpadding="4">
+      <tr>
+        <td><font color="blue">0</font></td><td><b>2</b></td><td><font color="blue">2</font></td>
+      </tr>
+      <tr>
+        <td colspan="3" align="center">A</td>
+      </tr>
+      <tr>
+        <td><font color="red">0</font></td><td><font color="green"><b>0</b></font></td><td><font color="red">2</font></td>
+      </tr>
+    </table>
+  >];
+B [label=<
+    <table border="1"  cellspacing="0" cellpadding="4">
+      <tr>
+        <td><font color="blue">0</font></td><td><b>2</b></td><td><font color="blue">2</font></td>
+      </tr>
+      <tr>
+        <td colspan="3" align="center">B</td>
+      </tr>
+      <tr>
+        <td><font color="red">3</font></td><td><font color="green"><b>3</b></font></td><td><font color="red">5</font></td>
+      </tr>
+    </table>
+  >];
+C [label=<
+    <table border="1"  cellspacing="0" cellpadding="4">
+      <tr>
+        <td><font color="blue">2</font></td><td><b>3</b></td><td><font color="blue">5</font></td>
+      </tr>
+      <tr>
+        <td colspan="3" align="center">C</td>
+      </tr>
+      <tr>
+        <td><font color="red">3</font></td><td><font color="green"><b>1</b></font></td><td><font color="red">6</font></td>
+      </tr>
+    </table>
+  >];
+D [label=<
+    <table border="1" color="orange" cellspacing="0" cellpadding="4">
+      <tr>
+        <td><font color="blue">2</font></td><td><b>5</b></td><td><font color="blue">7</font></td>
+      </tr>
+      <tr>
+        <td colspan="3" align="center">D</td>
+      </tr>
+      <tr>
+        <td><font color="red">2</font></td><td><font color="green"><b>0</b></font></td><td><font color="red">7</font></td>
+      </tr>
+    </table>
+  >];
+E [label=<
+    <table border="1"  cellspacing="0" cellpadding="4">
+      <tr>
+        <td><font color="blue">2</font></td><td><b>1</b></td><td><font color="blue">3</font></td>
+      </tr>
+      <tr>
+        <td colspan="3" align="center">E</td>
+      </tr>
+      <tr>
+        <td><font color="red">5</font></td><td><font color="green"><b>3</b></font></td><td><font color="red">6</font></td>
+      </tr>
+    </table>
+  >];
+F [label=<
+    <table border="1" color="orange" cellspacing="0" cellpadding="4">
+      <tr>
+        <td><font color="blue">7</font></td><td><b>2</b></td><td><font color="blue">9</font></td>
+      </tr>
+      <tr>
+        <td colspan="3" align="center">F</td>
+      </tr>
+      <tr>
+        <td><font color="red">7</font></td><td><font color="green"><b>0</b></font></td><td><font color="red">9</font></td>
+      </tr>
+    </table>
+  >];
+G [label=<
+    <table border="1"  cellspacing="0" cellpadding="4">
+      <tr>
+        <td><font color="blue">5</font></td><td><b>3</b></td><td><font color="blue">8</font></td>
+      </tr>
+      <tr>
+        <td colspan="3" align="center">G</td>
+      </tr>
+      <tr>
+        <td><font color="red">6</font></td><td><font color="green"><b>1</b></font></td><td><font color="red">9</font></td>
+      </tr>
+    </table>
+  >];
+__START__ [label=<<table border="1" cellspacing="0" cellpadding="4"><tr><td>Start</td></tr></table>>];
+__FINISH__ [label=<<table border="1" cellspacing="0" cellpadding="4"><tr><td>Finish</td></tr></table>>];
+__START__ -> A;
+__START__ -> B;
+A -> C;
+A -> D;
+B -> E;
+D -> F;
+C -> G;
+E -> G;
+F -> __FINISH__;
+G -> __FINISH__;
+}

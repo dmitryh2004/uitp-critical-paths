@@ -1,0 +1,10 @@
+__START__ A
+__START__ B
+A C
+A D
+B E
+D F
+C G
+E G
+F __FINISH__
+G __FINISH__
