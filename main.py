@@ -96,7 +96,7 @@ if __name__ == "__main__":
     try:
         with open("vertices.txt") as vertices_file:
             vertices = [line.split() for line in vertices_file.readlines()]
-            for i, vertice in enumerate(vertices):
+            for i, vertice in enumerate(vertices, 1):
                 if len(vertice) != 2 or not vertice[1].isdigit():
                     raise ValueError(f"Error in vertices file. Edit vertices.txt and retry\nUnprocessed entry (line {i}): {vertice}")
 
@@ -111,7 +111,11 @@ if __name__ == "__main__":
         with open("relations.txt") as relations_file:
             relations = [line.split() for line in relations_file.readlines()]
 
-            for relation in relations:
+            for i, relation in enumerate(relations, 1):
+                if relation[0] not in nodes_dict:
+                    raise ValueError(f"Error in relations file (line {i}): task \"{relation[0]}\" not found in vertices.txt")
+                if relation[1] not in nodes_dict:
+                    raise ValueError(f"Error in relations file (line {i}): task \"{relation[1]}\" not found in vertices.txt")
                 nodes_dict[relation[0]].add_child(nodes_dict[relation[1]])
                 nodes_dict[relation[1]].add_parent(nodes_dict[relation[0]])
 
