@@ -96,6 +96,9 @@ if __name__ == "__main__":
     try:
         with open("vertices.txt") as vertices_file:
             vertices = [line.split() for line in vertices_file.readlines()]
+            for i, vertice in enumerate(vertices):
+                if len(vertice) != 2 or not vertice[1].isdigit():
+                    raise ValueError(f"Error in vertices file. Edit vertices.txt and retry\nUnprocessed entry (line {i}): {vertice}")
 
         nodes = [Node(vertice[0], vertice[1]) for vertice in vertices]
         nodes.append(Node(start_node_name, 0))
@@ -112,6 +115,25 @@ if __name__ == "__main__":
                 nodes_dict[relation[0]].add_child(nodes_dict[relation[1]])
                 nodes_dict[relation[1]].add_parent(nodes_dict[relation[0]])
 
+        # check nodes
+        for node in nodes:
+            problem1 = (len(node.parents) == 0 and node.name != start_node_name)
+            problem2 = (len(node.parents) != 0 and node.name == start_node_name)
+            problem3 = (len(node.childs) == 0 and node.name != finish_node_name)
+            problem4 = (len(node.childs) != 0 and node.name == finish_node_name)
+            problem = problem1 or problem2 or problem3 or problem4
+
+            if problem:
+                if problem1:
+                    problem_text = f"Task \"{node.name}\" has no previous tasks."
+                elif problem2:
+                    problem_text = f"Start has previous tasks."
+                elif problem3:
+                    problem_text = f"Task \"{node.name}\" has no next tasks."
+                else:
+                    problem_text = f"Finish has next tasks."
+                raise ValueError(f"Error in relations file. Edit relations.txt and retry\n{problem_text}")
+
         start_node = nodes_dict[start_node_name]
         finish_node = nodes_dict[finish_node_name]
 
@@ -122,5 +144,6 @@ if __name__ == "__main__":
             node.calculate_reserve()
 
         build_graph(nodes, relations)
+        print("Graph code saved at output.txt")
     except Exception as e:
         print(f"Error: {e}")
